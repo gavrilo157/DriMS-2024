@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DriMS 2024 | Stara Pazova</title>
+  <meta name="description" content="DriMS 2024 – roštilj, sendviči i kvalitetna hrana u Staroj Pazovi. Velike porcije, sveže pripremljena hrana i ukusi kojima se gosti vraćaju.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #0c0b09;
+      --dark: #12100d;
+      --cream: #f4efe7;
+      --gold: #c8a96b;
+      --gold-light: #e2c98e;
+      --muted: #aaa39a;
+      --white: #fff;
+      --border: rgba(255,255,255,.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ================= NAV ================= */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      z-index: 1000;
+      background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.9),
+        rgba(0,0,0,0)
+      );
+    }
+
+    .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      list-style: none;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .nav-links a {
+      transition: .3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-btn {
+      border: 1px solid var(--gold);
+      padding: 11px 20px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      transition: .3s;
+    }
+
+    .nav-btn:hover {
+      background: var(--gold);
+      color: #111;
+    }
+
+    /* ================= HERO ================= */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding: 150px 8% 100px;
+      background:
+        linear-gradient(90deg,
+          rgba(7,6,5,.96) 0%,
+          rgba(7,6,5,.82) 42%,
+          rgba(7,6,5,.35) 100%),
+        url("https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=2000&q=90")
+        center/cover;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 70% 50%, transparent, rgba(0,0,0,.45));
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      letter-spacing: 5px;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(60px, 9vw, 120px);
+      line-height: .9;
+      font-weight: 600;
+      letter-spacing: -4px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 570px;
+      color: #d2ccc4;
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 28px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .3s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.35);
+      color: white;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .hero-bottom {
+      position: absolute;
+      bottom: 35px;
+      left: 8%;
+      right: 8%;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      color: #aaa;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    /* ================= GENERAL ================= */
+
+    section {
+      padding: 120px 8%;
+    }
+
+    .section-label {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(40px, 5vw, 70px);
+      line-height: 1;
+      font-weight: 600;
+    }
+
+    .section-title span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about {
+      background: var(--cream);
+      color: #15130f;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 90px;
+      align-items: center;
+    }
+
+    .about .section-label {
+      color: #9b7940;
+    }
+
+    .about-text {
+      color: #5c574f;
+      font-size: 17px;
+      line-height: 1.9;
+      margin-top: 30px;
+      max-width: 580px;
+    }
+
+    .about-card {
+      position: relative;
+      min-height: 550px;
+      background:
+        linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.45)),
+        url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=85")
+        center/cover;
+    }
+
+    .about-card::after {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(255,255,255,.5);
+    }
+
+    .about-stamp {
+      position: absolute;
+      bottom: 35px;
+      left: 35px;
+      z-index: 2;
+      background: rgba(10,9,7,.9);
+      padding: 22px 26px;
+    }
+
+    .about-stamp strong {
+      font-family: "Playfair Display", serif;
+      font-size: 25px;
+      display: block;
+    }
+
+    .about-stamp small {
+      color: var(--gold-light);
+      letter-spacing: 2px;
+    }
+
+    /* ================= FEATURED ================= */
+
+    .featured {
+      background: #0e0d0b;
+    }
+
+    .featured-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .featured-subtitle {
+      color: var(--muted);
+      max-width: 390px;
+      line-height: 1.7;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .food-card {
+      position: relative;
+      height: 520px;
+      overflow: hidden;
+      background: #191713;
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s;
+    }
+
+    .food-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .food-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: 30px;
+      background:
+        linear-gradient(
+          to top,
+          rgba(0,0,0,.95),
+          rgba(0,0,0,.1) 65%
+        );
+    }
+
+    .food-number {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-bottom: 12px;
+    }
+
+    .food-overlay h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .food-overlay p {
+      color: #c7c2bb;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    /* ================= MENU ================= */
+
+    .menu-section {
+      background: var(--cream);
+      color: #15130f;
+    }
+
+    .menu-head {
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+      margin-bottom: 65px;
+    }
+
+    .menu-head .section-label {
+      color: #9b7940;
+    }
+
+    .menu-head p {
+      color: #69645c;
+      margin-top: 20px;
+      line-height: 1.7;
+    }
+
+    .menu-list {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      padding: 27px 0;
+      border-bottom: 1px solid rgba(0,0,0,.12);
+    }
+
+    .menu-item h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+    }
+
+    .menu-item p {
+      color: #777066;
+      font-size: 14px;
+      margin-top: 7px;
+    }
+
+    .menu-price {
+      color: #9b7940;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ================= STATS ================= */
+
+    .stats {
+      background: #15130f;
+      padding: 75px 8%;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+    }
+
+    .stat {
+      padding: 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-size: 50px;
+      color: var(--gold);
+    }
+
+    .stat span {
+      color: #aaa;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ================= REVIEWS ================= */
+
+    .reviews {
+      background: #0b0a08;
+    }
+
+    .reviews-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review {
+      padding: 38px;
+      border: 1px solid var(--border);
+      background: #11100d;
+      min-height: 250px;
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 4px;
+      margin-bottom: 25px;
+    }
+
+    .review p {
+      color: #c6c0b8;
+      line-height: 1.8;
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+    }
+
+    .review-author {
+      margin-top: 25px;
+      color: #77716a;
+      font-size: 12px;
+    }
+
+    /* ================= LOCATION ================= */
+
+    .location {
+      background: var(--cream);
+      color: #15130f;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .location-info {
+      margin-top: 35px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 25px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #b7965d;
+      display: grid;
+      place-items: center;
+      color: #9b7940;
+      flex-shrink: 0;
+    }
+
+    .info-row strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .info-row span {
+      color: #706a61;
+    }
+
+    .map-box {
+      height: 450px;
+      overflow: hidden;
+      background: #ddd;
+      border: 1px solid #d2cbc0;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(1);
+    }
+
+    /* ================= CTA ================= */
+
+    .cta {
+      min-height: 550px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background:
+        linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.88)),
+        url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2000&q=85")
+        center/cover fixed;
+    }
+
+    .cta-content {
+      max-width: 800px;
+    }
+
+    .cta h2 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(45px, 7vw, 85px);
+      line-height: 1;
+      margin-bottom: 25px;
+    }
+
+    .cta h2 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .cta p {
+      color: #c4bfb8;
+      font-size: 17px;
+      margin-bottom: 35px;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      background: #080706;
+      padding: 55px 8% 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 45px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-logo {
+      font-family: "Playfair Display", serif;
+      font-size: 35px;
+    }
+
+    .footer-logo span {
+      color: var(--gold);
+    }
+
+    .footer-top p {
+      color: #77716a;
+      max-width: 350px;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .footer-contact {
+      text-align: right;
+    }
+
+    .footer-contact a {
+      display: block;
+      margin-bottom: 10px;
+      color: #ccc;
+    }
+
+    .footer-contact a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      color: #55514c;
+      font-size: 12px;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 900px) {
+
+      nav {
+        height: 70px;
+        padding: 0 5%;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-btn {
+        padding: 9px 14px;
+      }
+
+      .hero {
+        padding: 130px 6% 100px;
+        background-position: 65% center;
+      }
+
+      .hero h1 {
+        font-size: 64px;
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero-bottom {
+        left: 6%;
+        right: 6%;
+      }
+
+      section {
+        padding: 85px 6%;
+      }
+
+      .about-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .about-card {
+        min-height: 420px;
+      }
+
+      .featured-head {
+        display: block;
+      }
+
+      .featured-subtitle {
+        margin-top: 20px;
+      }
+
+      .food-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .food-card {
+        height: 440px;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .stat:last-child {
+        border-bottom: none;
+      }
+
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .footer-contact {
+        text-align: left;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      .hero h1 {
+        font-size: 53px;
+      }
+
+      .hero-bottom {
+        font-size: 10px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .menu-item {
+        align-items: flex-start;
+      }
+
+      .menu-item h3 {
+        font-size: 20px;
+      }
+
+      .menu-price {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <a href="#" class="logo">DRiMS<span>.</span></a>
+
+    <ul class="nav-links">
+      <li><a href="#o-nama">O nama</a></li>
+      <li><a href="#meni">Meni</a></li>
+      <li><a href="#utisci">Utisci</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+
+    <a href="tel:063380983" class="nav-btn">
+      063 380 983
+    </a>
+  </nav>
+
+
+  <!-- HERO -->
+
+  <header class="hero">
+
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        Stara Pazova · Od 2024
+      </div>
+
+      <h1>
+        Ukus koji<br>
+        <span>se pamti.</span>
+      </h1>
+
+      <p>
+        Sveže pripremljen roštilj, bogate porcije i
+        kombinacije napravljene za ozbiljan apetit.
+        Dobro došli u DriMS 2024.
+      </p>
+
+      <div class="hero-buttons">
+
+        <a href="#meni" class="btn btn-primary">
+          Pogledaj meni
+        </a>
+
+        <a href="tel:063380983" class="btn btn-outline">
+          Pozovi i poruči
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="hero-bottom">
+      <span>IVE ANDRIĆA · STARA PAZOVA</span>
+      <span>ROŠTILJ · SENDVIČI · BRZA HRANA</span>
+    </div>
+
+  </header>
+
+
+  <!-- ABOUT -->
+
+  <section class="about" id="o-nama">
+
+    <div class="about-grid">
+
+      <div>
+
+        <div class="section-label">
+          Naša priča
+        </div>
+
+        <h2 class="section-title">
+          Jednostavno.<br>
+          <span>Sveže.</span><br>
+          Pošteno.
+        </h2>
+
+        <p class="about-text">
+          U DriMS-u verujemo da dobra hrana ne mora da bude
+          komplikovana. Kvalitetni sastojci, pažljiva priprema
+          i porcije zbog kojih se vraćate po još.
+        </p>
+
+        <p class="about-text">
+          Bilo da svraćate na brz obrok, uzimate hranu za
+          poneti ili želite nešto konkretno da pojedete —
+          cilj je isti: da svaki zalogaj bude vredan dolaska.
+        </p>
+
+      </div>
+
+      <div class="about-card">
+
+        <div class="about-stamp">
+          <strong>DRiMS 2024</strong>
+          <small>STARA PAZOVA</small>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- FEATURED FOOD -->
+
+  <section class="featured">
+
+    <div class="featured-head">
+
+      <div>
+        <div class="section-label">
+          Favoriti
+        </div>
+
+        <h2 class="section-title">
+          Ono zbog čega<br>
+          <span>se vraćate.</span>
+        </h2>
+      </div>
+
+      <p class="featured-subtitle">
+        Izdvojili smo neke od ukusa koji najbolje
+        predstavljaju ono što DriMS radi.
+      </p>
+
+    </div>
+
+
+    <div class="food-grid">
+
+      <article class="food-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1598182198871-d3f4ab4fd181?auto=format&fit=crop&w=1000&q=85"
+          alt="Pljeskavica"
+        >
+
+        <div class="food-overlay">
+
+          <div class="food-number">01 · FAVORIT</div>
+
+          <h3>Pljeskavica na kačkavalju</h3>
+
+          <p>
+            Sočna pljeskavica sa toplim kačkavaljem —
+            jedan od favorita naših gostiju.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <article class="food-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=1000&q=85"
+          alt="Sendvič"
+        >
+
+        <div class="food-overlay">
+
+          <div class="food-number">02 · DRiMDEX</div>
+
+          <h3>Drimdex sendvič</h3>
+
+          <p>
+            Slanina, gauda, jaje i prilozi u kombinaciji
+            napravljenoj za ozbiljnu glad.
+          </p>
+
+        </div>
+
+      </article>
+
+
+      <article class="food-card">
+
+        <img
+          src="https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=1000&q=85"
+          alt="Roštilj"
+        >
+
+        <div class="food-overlay">
+
+          <div class="food-number">03 · ROŠTILJ</div>
+
+          <h3>Roštilj</h3>
+
+          <p>
+            Dobro poznati klasici sa roštilja,
+            pripremljeni sveže i servirani obilno.
+          </p>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- MENU -->
+
+  <section class="menu-section" id="meni">
+
+    <div class="menu-head">
+
+      <div class="section-label">
+        Meni
+      </div>
+
+      <h2 class="section-title">
+        Dobro se <span>jede.</span>
+      </h2>
+
+      <p>
+        Izdvojena ponuda DriMS-a.
+        Za kompletnu i aktuelnu ponudu pozovite nas.
+      </p>
+
+    </div>
+
+
+    <div class="menu-list">
+
+      <div class="menu-item">
+        <div>
+          <h3>Ćevapi</h3>
+          <p>Klasičan favorit sa roštilja.</p>
+        </div>
+        <div class="menu-price">Po meniju</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Pljeskavica na kačkavalju</h3>
+          <p>Sočna pljeskavica i topljeni kačkavalj.</p>
+        </div>
+        <div class="menu-price">Po meniju</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Drimdex sendvič</h3>
+          <p>Slanina · gauda · jaje · prilozi</p>
+        </div>
+        <div class="menu-price">Po meniju</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Slana palačinka</h3>
+          <p>Suci vrat · gauda · prilozi</p>
+        </div>
+        <div class="menu-price">Po meniju</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Sendvič sa kobasicom</h3>
+          <p>Kobasica · gauda · sveži prilozi</p>
+        </div>
+        <div class="menu-price">Po meniju</div>
+      </div>
+
+      <div class="menu-item">
+        <div>
+          <h3>Velike porcije roštilja</h3>
+          <p>Za one koji dolaze stvarno gladni.</p>
+        </div>
+        <div class="menu-price">Po meniju</div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="stats-grid">
+
+      <div class="stat">
+        <strong>4.9</strong>
+        <span>Google ocena</span>
+      </div>
+
+      <div class="stat">
+        <strong>51+</strong>
+        <span>Recenzija</span>
+      </div>
+
+      <div class="stat">
+        <strong>2024</strong>
+        <span>Godina</span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- REVIEWS -->
+
+  <section class="reviews" id="utisci">
+
+    <div class="reviews-head">
+
+      <div class="section-label">
+        Utisci gostiju
+      </div>
+
+      <h2 class="section-title">
+        Gosti kažu <span>svoje.</span>
+      </h2>
+
+    </div>
+
+
+    <div class="review-grid">
+
+      <div class="review">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          „Indeksi su vrhunski, čestitke, sve najbolje.“
+        </p>
+
+        <div class="review-author">
+          BOJAN MAREČEK · GOOGLE
+        </div>
+
+      </div>
+
+
+      <div class="review">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          „Dodatna hrana, velike porcije, ljubazno i
+          profesionalno osoblje.“
+        </p>
+
+        <div class="review-author">
+          DANIJEL MARKOVIĆ · GOOGLE
+        </div>
+
+      </div>
+
+
+      <div class="review">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+          „Mesto za svaku preporuku, hrana je sveža,
+          brzo se priprema, a porcije su izdašne.“
+        </p>
+
+        <div class="review-author">
+          JELA IVKOVIĆ · GOOGLE
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- LOCATION -->
+
+  <section class="location" id="kontakt">
+
+    <div class="location-grid">
+
+      <div>
+
+        <div class="section-label">
+          Posetite nas
+        </div>
+
+        <h2 class="section-title">
+          Vidimo se<br>
+          <span>u DriMS-u.</span>
+        </h2>
+
+
+        <div class="location-info">
+
+          <div class="info-row">
+
+            <div class="info-icon">⌖</div>
+
+            <div>
+              <strong>Adresa</strong>
+              <span>Ive Andrića, Stara Pazova 22300</span>
+            </div>
+
+          </div>
+
+
+          <div class="info-row">
+
+            <div class="info-icon">☎</div>
+
+            <div>
+              <strong>Telefon</strong>
+              <span>063 380 983</span>
+            </div>
+
+          </div>
+
+
+          <div class="info-row">
+
+            <div class="info-icon">◷</div>
+
+            <div>
+              <strong>Radno vreme</strong>
+              <span>Otvoreno do 20:00</span>
+            </div>
+
+          </div>
+
+
+          <a
+            href="tel:063380983"
+            class="btn btn-primary"
+            style="margin-top:15px;"
+          >
+            Pozovi i poruči
+          </a>
+
+        </div>
+
+      </div>
+
+
+      <div class="map-box">
+
+        <iframe
+          src="https://www.google.com/maps?q=Ive%20Andri%C4%87a,%20Stara%20Pazova&output=embed"
+          loading="lazy">
+        </iframe>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CTA -->
+
+  <section class="cta">
+
+    <div class="cta-content">
+
+      <div class="section-label">
+        DriMS 2024
+      </div>
+
+      <h2>
+        Gladan?<br>
+        <span>Ne komplikuj.</span>
+      </h2>
+
+      <p>
+        Tvoj sledeći omiljeni obrok je bliže nego što misliš.
+      </p>
+
+      <a href="tel:063380983" class="btn btn-primary">
+        063 380 983
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="footer-top">
+
+      <div>
+
+        <div class="footer-logo">
+          DRiMS<span>.</span>
+        </div>
+
+        <p>
+          Roštilj, sendviči i dobra hrana
+          u Staroj Pazovi.
+        </p>
+
+      </div>
+
+
+      <div class="footer-contact">
+
+        <a href="tel:063380983">
+          063 380 983
+        </a>
+
+        <a href="#kontakt">
+          Ive Andrića, Stara Pazova
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 DriMS 2024
+      </span>
+
+      <span>
+        Sva prava zadržana.
+      </span>
+
+    </div>
+
+  </footer>
+
+
+</body>
+</html>
